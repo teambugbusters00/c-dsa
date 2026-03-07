@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "cd ats-frontend && npm run build",
+  "outputDirectory": "ats-frontend/dist",
+  "installCommand": "cd ats-frontend && npm install",
+  "framework": "vite",
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/ats-frontend/dist/$1"
+    }
+  ]
+}
